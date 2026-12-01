@@ -1,0 +1,33 @@
+[general]
+name=Right Click Layer Details
+qgisMinimumVersion=3.16
+qgisMaximumVersion=4.99
+supportsQt6=True
+description=Adds layer ID, data source, style and reload tools to the Layers panel right-click menu.
+about=Adds handy entries to the context menu of every layer in the Layers panel:
+    - Copy Layer ID: copies the layer's internal ID to the clipboard.
+    - Copy Layer Data Source: copies the layer's data source URI to the clipboard.
+    - Paste Layer Data Source: points the layer at a new data source (pre-filled from the clipboard) while keeping its name, style and CRS.
+    - Load QML Style: applies a .qml style file to the layer.
+    - Reload Layer: re-opens the layer from its data source to pick up external changes.
+    Works with vector, raster, mesh, vector tile and point cloud layers. No toolbar or menu entries are added; everything lives in the layer right-click menu.
+version=1.1.0
+author=Abel Koszeghy
+email=abelke@gmail.com
+category=Layers
+tags=layer,layers,context menu,right click,datasource,data source,layer id,clipboard,qml,style,reload,repair
+icon=icon.png
+experimental=False
+deprecated=False
+homepage=https://github.com/danzig666/qgis_layer_menu_rightclick
+tracker=https://github.com/danzig666/qgis_layer_menu_rightclick/issues
+repository=https://github.com/danzig666/qgis_layer_menu_rightclick
+changelog=1.1.0
+    - Fixed metadata (name, description, links, missing icon).
+    - Actions are now available for mesh, vector tile and point cloud layers too.
+    - Paste Layer Data Source pre-fills the clipboard / current source, keeps the current provider for database and web layers, and warns if the new source is invalid.
+    - Load QML Style remembers the last folder and handles a cancelled dialog.
+    - Safer handling when no layer is selected; menu entries are removed cleanly on unload.
+    - QGIS 4 / Qt6 compatibility.
+    1.0
+    - Initial release.
