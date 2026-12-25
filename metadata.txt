@@ -11,7 +11,7 @@ about=Adds handy entries to the context menu of every layer in the Layers panel:
     - Load QML Style: applies a .qml style file to the layer.
     - Reload Layer: re-opens the layer from its data source to pick up external changes.
     Works with vector, raster, mesh, vector tile and point cloud layers. No toolbar or menu entries are added; everything lives in the layer right-click menu.
-version=1.1.0
+version=1.1.1
 author=Abel Koszeghy
 email=abelke@gmail.com
 category=Layers
@@ -22,7 +22,9 @@ deprecated=False
 homepage=https://github.com/danzig666/qgis_layer_menu_rightclick
 tracker=https://github.com/danzig666/qgis_layer_menu_rightclick/issues
 repository=https://github.com/danzig666/qgis_layer_menu_rightclick
-changelog=1.1.0
+changelog=1.1.1
+    - Paste Layer Data Source is refused while the layer has an open edit session: unsaved edits would have been written into the new data source.
+    1.1.0
     - Fixed metadata (name, description, links, missing icon).
     - Actions are now available for mesh, vector tile and point cloud layers too.
     - Paste Layer Data Source pre-fills the clipboard / current source, keeps the current provider for database and web layers, and warns if the new source is invalid.

@@ -101,6 +101,11 @@ class LayerDetailsPlugin:
         if layer is None:
             return
 
+        if layer.type() == _vector_type() and layer.isEditable():
+            # Pending edits would be written into the new data source on save.
+            self._message("Save or cancel the layer edits first", Qgis.MessageLevel.Warning)
+            return
+
         clipboard = QApplication.clipboard().text().strip()
         default = clipboard if clipboard and "\n" not in clipboard else layer.source()
         uri, ok = QInputDialog.getText(
